@@ -1,0 +1,60 @@
+{
+  "name": "camera-shutter-count",
+  "version": "1.0.0",
+  "description": "Zero-dependency, zero-upload camera shutter count parser (Sony, Nikon, Fujifilm, Pentax, Olympus/Canon boundary detection) and lossless JPEG GPS + IFD1 thumbnail privacy stripper for Browser & Node.js.",
+  "type": "module",
+  "main": "./src/index.js",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.js"
+    }
+  },
+  "bin": {
+    "camera-shutter-count": "./bin/camera-shutter-count.mjs"
+  },
+  "files": [
+    "src/",
+    "bin/",
+    "types/",
+    "examples/",
+    "LICENSE",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "bench": "node test/bench.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "photography",
+    "camera",
+    "shutter-count",
+    "exif",
+    "makernote",
+    "gps-stripper",
+    "privacy",
+    "sony",
+    "nikon",
+    "fujifilm",
+    "pentax",
+    "olympus",
+    "raw-photo",
+    "browser",
+    "zero-dependencies",
+    "typescript"
+  ],
+  "author": "Lenscript <donaldkuke@gmail.com> (https://lenscript.cn/en/)",
+  "license": "MIT",
+  "homepage": "https://lenscript.cn/en/lab/shutter-count/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhousodo/camera-shutter-count.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zhousodo/camera-shutter-count/issues"
+  }
+}

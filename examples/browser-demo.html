@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>camera-shutter-count — Local Browser Demo (0 Bytes Uploaded)</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; max-width: 760px; margin: 40px auto; padding: 0 20px; background: #0f1115; color: #eceff4; line-height: 1.5; }
+    .drop { border: 2px dashed #3b4252; border-radius: 12px; padding: 32px; text-align: center; cursor: pointer; background: #171a21; }
+    .drop:hover { border-color: #e5a93b; }
+    pre { background: #171a21; border: 1px solid #272c36; border-radius: 8px; padding: 16px; overflow: auto; font-size: 13px; }
+    button { margin-top: 12px; padding: 10px 16px; border-radius: 8px; border: 0; background: #e5a93b; color: #111; font-weight: 600; cursor: pointer; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    a { color: #f3c96b; }
+  </style>
+</head>
+<body>
+  <h1>camera-shutter-count (Local ESM Browser Demo)</h1>
+  <p>Drop any JPEG, ARW, NEF, RAF, PEF, ORF, CR3, or PNG file below. 100% parsed locally in memory — open DevTools Network tab to confirm 0 bytes leave your device.</p>
+  <label class="drop" id="drop">
+    <input type="file" id="file" hidden>
+    <strong>Click or drop a camera photo here</strong><br>
+    <small>Sony ARW · Nikon NEF · Fujifilm RAF · Pentax PEF · Olympus ORF · Canon CR3 · JPEG · PNG</small>
+  </label>
+  <div>
+    <button id="stripBtn" disabled>Strip GPS + IFD1 Thumbnail &amp; Download Clean JPEG</button>
+  </div>
+  <pre id="out">Waiting for a file...</pre>
+  <p><small>Hosted zero-upload web edition: <a href="https://lenscript.cn/en/lab/shutter-count/">lenscript.cn/en/lab/shutter-count/</a></small></p>
+
+  <script type="module">
+    import { parseShutterCount, inspectExif, stripJpegPrivacy } from '../src/index.js';
+
+    const fileInput = document.getElementById('file');
+    const out = document.getElementById('out');
+    const stripBtn = document.getElementById('stripBtn');
+    let lastBytes = null;
+    let lastName = 'photo.jpg';
+
+    async function handleFile(file) {
+      if (!file) return;
+      lastName = file.name;
+      lastBytes = new Uint8Array(await file.arrayBuffer());
+      const shutter = parseShutterCount(lastBytes, file.name);
+      const privacy = inspectExif(lastBytes);
+      out.textContent = JSON.stringify({ shutter, privacy }, null, 2);
+      stripBtn.disabled = !(privacy.format === 'JPEG' && (privacy.hasGps || privacy.hasEmbeddedThumbnail));
+    }
+
+    fileInput.addEventListener('change', (e) => handleFile(e.target.files[0]));
+    stripBtn.addEventListener('click', () => {
+      if (!lastBytes) return;
+      const res = stripJpegPrivacy(lastBytes, { stripGps: true, stripThumbnail: true });
+      const blob = new Blob([res.bytes], { type: 'image/jpeg' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = lastName.replace(/\.[^.]+$/, '') + '-clean.jpg';
+      a.click();
+      URL.revokeObjectURL(a.href);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+# camera-shutter-count
+
+**Zero-dependency, zero-upload camera shutter count parser (Sony, Nikon, Fujifilm, Pentax + Olympus/Canon boundary detection) and lossless JPEG GPS + IFD1 thumbnail privacy stripper — runs locally in Browser & Node.js.**
+
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](package.json)
+[![Node.js](https://img.shields.io/badge/node-%3E%3D18-339933.svg)](package.json)
+[![Try Online](https://img.shields.io/badge/Try%20Online-Free%20Browser%20Lab-E5A93B.svg)](https://lenscript.cn/en/lab/shutter-count/)
+
+> **Try the free hosted browser edition (zero uploads, no login):** [https://lenscript.cn/en/lab/shutter-count/](https://lenscript.cn/en/lab/shutter-count/)
+
+---
+
+## Why This Exists
+
+Checking shutter actuations on a used camera body or inspecting GPS metadata usually forces photographers to upload 40–80 MB RAW/JPEG files (containing home GPS coordinates, camera serial numbers, and embedded EXIF thumbnails) to ad-heavy third-party servers.
+
+`camera-shutter-count` parses EXIF/TIFF/MakerNote binary structures directly from an `ArrayBuffer`, `Uint8Array`, or Node `Buffer` in pure JavaScript/TypeScript with **zero external runtime dependencies** and **zero network requests**.
+
+- **Runs anywhere**: Browser ESM (`<script type="module">`), Vite/Next.js, Node.js >= 18, and built-in zero-dep CLI.
+- **Strict TypeScript definitions** included (`types/index.d.ts`).
+- **Honest hardware boundaries**: Never fabricates counts for cameras that omit EXIF shutter counts (Canon EOS R / CR3, Olympus / OM System, Ricoh GR, Nikon Z9/Z8 shutterless bodies).
+- **Lossless JPEG privacy stripping**: Removes EXIF `GPSInfo` (`0x8825`), redacts XMP `exif:GPS*`, and wipes embedded `IFD1` preview thumbnails in-place — without re-encoding JPEG pixels or touching camera EXIF or Display P3 / Adobe RGB ICC color profiles.
+
+---
+
+## Camera & Format Support Matrix
+
+| Brand | Containers | EXIF / MakerNote Spec | Status & Honest Notes |
+|---|---|---|---|
+| **Sony** | `.ARW`, `.JPG` | MakerNote `0x9050` (and `0x2010` fallback), deciphered via exact ExifTool bijection inverse of `c = (b^3) % 249` (`b < 249`) across `Tag9050a` (`0x0032`), `Tag9050b` (`0x003A` + total), `Tag9050c` (`0x003A` + `0x0050`), and `Tag9050d` (`0x000A`: α6700, α7C II, α7CR, α9 III, ZV-E1) + `0x201A` EFCS flag | **Supported** (mechanical shutter count + total count where present) |
+| **Nikon** | `.NEF`, `.JPG`, `.TIF` | Type 3 MakerNote (`Nikon\0` + embedded TIFF) Tag `0x00A7` (`ShutterCount`) + legacy `0x00A5 + 0x00A6` fallback | **Supported** (honestly detects `0xFFFFF7FF` `n/a` sentinel on shutterless Z9/Z8) |
+| **Fujifilm** | `.RAF`, `.JPG` | Embedded JPEG extraction from `FUJIFILMCCD-RAW` (bytes `84..87` BE) + MakerNote Tag `0x1438` (`ImageCount`, `& 0x7FFF` on `uint16`) | **Supported** (older firmware may omit or reset `0x1438`) |
+| **Pentax** | `.PEF`, `.DNG`, `.JPG` | `PENTAX \0` / `AOC\0` MakerNote Tag `0x005D` (`CryptShutterCount` XOR `PentaxDate 0x0006` and `~PentaxTime 0x0007`) | **Supported** |
+| **Olympus / OM System** | `.ORF` (`0x4F52`/`0x5352`), `.JPG` | Parses MakerNote Equipment SubIFD (`0x2010`: serial & lens metadata) | **Honest boundary** (`unsupported_olympus_service_menu`): Olympus/OM bodies do not store shutter count in EXIF; returns built-in service-menu steps (`MS` counter) |
+| **Canon** | `.CR3` (ISO BMFF `moov/uuid/CMT1+CMT2`), `.CR2`, `.JPG` | Extracts body/lens/date cleanly from CR3/CR2/JPEG | **Honest boundary** (`unsupported_canon_usb_required`): modern EOS R / DSLR bodies omit shutter count from EXIF; USB/PTP required (`gphoto2` / Dire Studio ShutterCount) |
+| **Ricoh GR** | `.DNG`, `.JPG` | Detects Ricoh GR bodies | **Honest boundary** (`unsupported_ricoh_gr`): read in-camera via display key combo |
+| **Privacy Inspector & Stripper** | `.JPG` (strip + inspect), `.PNG` / `.HEIC` (inspect) | EXIF `GPSInfo 0x8825`, XMP `exif:GPS*`, `IFD1` embedded thumbnail (`0x0201`/`0x0202`), `APP2 ICC_PROFILE`, serial tags (`0xA431`/`0xA435`) | **Supported** (lossless binary in-place strip for JPEG) |
+
+---
+
+## Quick Start
+
+### JavaScript / TypeScript (Browser & Node.js)
+
+```ts
+import {
+  parseShutterCount,
+  inspectExif,
+  stripJpegPrivacy,
+} from 'camera-shutter-count';
+
+// Works with File.arrayBuffer() in browsers or fs.readFileSync() in Node.js
+const shutter = parseShutterCount(bytes, 'DSC01428.ARW');
+console.log(shutter.status, shutter.count, shutter.tagSource);
+// -> 'ok' 14285 'Sony MakerNote 0x9050 (Tag9050c @ 0x003a)'
+
+// Inspect GPS coordinates, serial numbers, ICC profile & hidden IFD1 thumbnail
+const audit = inspectExif(jpegBytes);
+console.log(audit.privacyRisk, audit.hasGps, audit.hasEmbeddedThumbnail);
+
+// Losslessly strip GPS + IFD1 thumbnail in-place (0 re-encoding, keeps camera EXIF & ICC)
+const cleaned = stripJpegPrivacy(jpegBytes, {
+  stripGps: true,
+  stripThumbnail: true,
+});
+// cleaned.bytes is a Uint8Array ready to download or save
+```
+
+### Zero-Dependency CLI
+
+```bash
+# Shutter count + privacy summary
+node bin/camera-shutter-count.mjs photo.NEF
+
+# Machine-readable JSON shutter count
+node bin/camera-shutter-count.mjs shutter photo.ARW --json
+
+# Inspect GPS, serial numbers, ICC profile & IFD1 thumbnail exposure
+node bin/camera-shutter-count.mjs inspect photo.jpg
+
+# Losslessly strip GPS + hidden IFD1 thumbnail without re-encoding pixels
+node bin/camera-shutter-count.mjs strip input.jpg output-clean.jpg
+```
+
+### Browser Local Demo
+
+Open `examples/browser-demo.html` via any local static server (e.g., `npx serve .`) to test drag-and-drop parsing and lossless GPS/IFD1 stripping directly in your browser.
+
+---
+
+## Benchmarks
+
+Measured locally on Node.js v22.20.0 (`npm run bench`, 5,000 iterations after warmup, zero external dependencies):
+
+| Operation | Latency | Throughput |
+|---|---:|---:|
+| `parseShutterCount` (Sony Tag `0x9050` cipher + IFD walk) | ~9.0 µs/op | ~111,600 ops/sec |
+| `parseShutterCount` (Nikon Type 3 Tag `0x00A7` NEF) | ~9.3 µs/op | ~107,800 ops/sec |
+| `inspectExif` (JPEG EXIF + GPS + XMP + IFD1 + ICC) | ~12.2 µs/op | ~81,700 ops/sec |
+| `stripJpegPrivacy` (Lossless in-place EXIF/XMP GPS + IFD1 wipe) | ~20.0 µs/op | ~49,900 ops/sec |
+
+Run locally:
+
+```bash
+npm test   # 11 zero-dependency binary unit & CLI tests via node --test
+npm run bench
+```
+
+---
+
+## Related Local-First Photography Tools by Lenscript
+
+Maintained by **[Lenscript (光子方程)](https://lenscript.cn/en/)**, an independent developer team building privacy-first photography tools with zero cloud uploads and no mandatory subscriptions:
+
+- **Free Browser Shutter Count Checker**: [https://lenscript.cn/en/lab/shutter-count/](https://lenscript.cn/en/lab/shutter-count/)
+- **Free Browser EXIF & GPS Privacy Inspector**: [https://lenscript.cn/en/lab/exif/](https://lenscript.cn/en/lab/exif/)
+- **FocaFrame — Rust/WASM Local EXIF Photo Border Studio (55 styles, auto GPS + IFD1 strip)**: [https://mark.lenscript.cn/en/](https://mark.lenscript.cn/en/)
+- **ToneDeck 2.0 — Browser-Local WebGL2 Film Darkroom & 3D LUT Studio (45 camera Logs, ACES 1.3 + MIT AgX)**: [https://tonedeck.lenscript.cn/](https://tonedeck.lenscript.cn/)
+- **Lenscript Official Hub & Open Photography Lab**: [https://lenscript.cn/en/](https://lenscript.cn/en/)
+
+---
+
+## License
+
+[MIT](LICENSE) © 2026 Lenscript (光子方程). Independent open-source library; not affiliated with or endorsed by Sony, Nikon, Fujifilm, Pentax, Ricoh, Olympus/OM Digital Solutions, or Canon.
