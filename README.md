@@ -5,9 +5,10 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Zero Dependencies](https://img.shields.io/badge/dependencies-0-brightgreen.svg)](package.json)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D18-339933.svg)](package.json)
-[![Try Online](https://img.shields.io/badge/Try%20Online-Free%20Browser%20Lab-E5A93B.svg)](https://lenscript.cn/en/lab/shutter-count/)
+[![Try Online](https://img.shields.io/badge/Try%20Online-Free%20Browser%20Lab-E5A93B.svg)](https://cameraworkflow.com/lab/shutter-count/)
 
-> **Try the free hosted browser edition (zero uploads, no login):** [https://lenscript.cn/en/lab/shutter-count/](https://lenscript.cn/en/lab/shutter-count/)
+> **Try the free hosted browser edition (zero uploads, no login):** [https://cameraworkflow.com/lab/shutter-count/](https://cameraworkflow.com/lab/shutter-count/) ([简体中文镜像](https://lenscript.cn/lab/shutter-count/))
+> **Sister privacy tool — AI Metadata & C2PA Lossless Remover:** [https://cameraworkflow.com/lab/ai-metadata-remover/](https://cameraworkflow.com/lab/ai-metadata-remover/)
 
 ---
 
@@ -111,13 +112,14 @@ npm run bench
 
 ## Related Local-First Photography Tools by Lenscript
 
-Maintained by **[Lenscript (光子方程)](https://lenscript.cn/en/)**, an independent developer team building privacy-first photography tools with zero cloud uploads and no mandatory subscriptions:
+Maintained by **[Lenscript (光子方程) / CameraWorkflow.com](https://cameraworkflow.com/)**, an independent developer team building privacy-first photography tools with zero cloud uploads and no mandatory subscriptions:
 
-- **Free Browser Shutter Count Checker**: [https://lenscript.cn/en/lab/shutter-count/](https://lenscript.cn/en/lab/shutter-count/)
-- **Free Browser EXIF & GPS Privacy Inspector**: [https://lenscript.cn/en/lab/exif/](https://lenscript.cn/en/lab/exif/)
+- **Free Browser Shutter Count Checker**: [https://cameraworkflow.com/lab/shutter-count/](https://cameraworkflow.com/lab/shutter-count/) ([中文镜像](https://lenscript.cn/lab/shutter-count/))
+- **AI Metadata & C2PA Lossless Remover (Fix False Instagram/TikTok "AI info" Labels)**: [https://cameraworkflow.com/lab/ai-metadata-remover/](https://cameraworkflow.com/lab/ai-metadata-remover/)
+- **Free Browser EXIF & GPS Privacy Inspector**: [https://cameraworkflow.com/lab/exif/](https://cameraworkflow.com/lab/exif/)
 - **FocaFrame — Rust/WASM Local EXIF Photo Border Studio (55 styles, auto GPS + IFD1 strip)**: [https://mark.lenscript.cn/en/](https://mark.lenscript.cn/en/)
-- **ToneDeck 2.0 — Browser-Local WebGL2 Film Darkroom & 3D LUT Studio (45 camera Logs, ACES 1.3 + MIT AgX)**: [https://tonedeck.lenscript.cn/](https://tonedeck.lenscript.cn/)
-- **Lenscript Official Hub & Open Photography Lab**: [https://lenscript.cn/en/](https://lenscript.cn/en/)
+- **ToneDeck 2.0 — Browser-Local WebGL2 Film Darkroom & 3D LUT Studio (45 camera Logs, ACES 1.3 + MIT AgX; optional `$4.99` / `$19.99` one-time buyout)**: [https://tonedeck.lenscript.cn/](https://tonedeck.lenscript.cn/)
+- **Global Photography Lab Hub (18+ Zero-Upload Tools)**: [https://cameraworkflow.com/lab/](https://cameraworkflow.com/lab/) ([简体中文官网](https://lenscript.cn/))
 
 ---
 

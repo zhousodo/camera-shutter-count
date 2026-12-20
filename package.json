@@ -47,9 +47,9 @@
     "zero-dependencies",
     "typescript"
   ],
-  "author": "Lenscript <donaldkuke@gmail.com> (https://lenscript.cn/en/)",
+  "author": "Lenscript <donaldkuke@gmail.com> (https://cameraworkflow.com/)",
   "license": "MIT",
-  "homepage": "https://lenscript.cn/en/lab/shutter-count/",
+  "homepage": "https://cameraworkflow.com/lab/shutter-count/",
   "repository": {
     "type": "git",
     "url": "https://github.com/zhousodo/camera-shutter-count.git"
