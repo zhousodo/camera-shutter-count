@@ -1,3 +1,4 @@
+/* @ts-self-types="../types/index.d.ts" */
 export {
   SONY_DEC,
   SONY_ENC,

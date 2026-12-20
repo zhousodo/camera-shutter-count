@@ -1,0 +1,17 @@
+{
+  "name": "@lenscript/camera-shutter-count",
+  "version": "1.0.1",
+  "license": "MIT",
+  "exports": "./src/index.js",
+  "publish": {
+    "include": [
+      "src/",
+      "bin/",
+      "types/",
+      "LICENSE",
+      "README.md",
+      "package.json",
+      "jsr.json"
+    ]
+  }
+}

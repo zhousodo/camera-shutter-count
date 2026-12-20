@@ -110,16 +110,24 @@ npm run bench
 
 ---
 
-## Related Local-First Photography Tools by Lenscript
+## Ecosystem — Online Photography Lab Matrix (Zero Upload, No Login)
 
-Maintained by **[Lenscript (光子方程) / CameraWorkflow.com](https://cameraworkflow.com/)**, an independent developer team building privacy-first photography tools with zero cloud uploads and no mandatory subscriptions:
+Maintained by **[Lenscript (光子方程) / CameraWorkflow.com](https://cameraworkflow.com/)**, an independent developer team building local-first photography tools with zero cloud uploads and no mandatory subscriptions. While `camera-shutter-count` focuses strictly on MakerNote shutter decoding and lossless EXIF/XMP GPS + IFD1 thumbnail stripping, our hosted browser labs cover the full photo metadata & color workflow:
 
-- **Free Browser Shutter Count Checker**: [https://cameraworkflow.com/lab/shutter-count/](https://cameraworkflow.com/lab/shutter-count/) ([中文镜像](https://lenscript.cn/lab/shutter-count/))
-- **AI Metadata & C2PA Lossless Remover (Fix False Instagram/TikTok "AI info" Labels)**: [https://cameraworkflow.com/lab/ai-metadata-remover/](https://cameraworkflow.com/lab/ai-metadata-remover/)
-- **Free Browser EXIF & GPS Privacy Inspector**: [https://cameraworkflow.com/lab/exif/](https://cameraworkflow.com/lab/exif/)
+| Hosted Browser Lab | What It Runs Locally in Browser Memory | Direct Canonical URL |
+|---|---|---|
+| **Shutter Count Checker** | Sony (`0x9050`), Nikon (`0x00A7`), Fujifilm (`0x1438`), Pentax (`0x005D`) + Canon/Olympus/Ricoh honest boundaries | [cameraworkflow.com/lab/shutter-count/](https://cameraworkflow.com/lab/shutter-count/) ([中文](https://lenscript.cn/lab/shutter-count/)) |
+| **AI Metadata & C2PA Lossless Remover** | Surgical JPEG `APP11` C2PA JUMBF & IPTC `DigitalSourceType` removal without DCT re-encoding | [cameraworkflow.com/lab/ai-metadata-remover/](https://cameraworkflow.com/lab/ai-metadata-remover/) |
+| **Instagram False "AI Info" Fix Lab** | Dedicated workflow guide & lossless scrubber for real camera shots flagged "Made with AI" on Instagram | [cameraworkflow.com/lab/ai-metadata-remover/instagram/](https://cameraworkflow.com/lab/ai-metadata-remover/instagram/) |
+| **C2PA Content Credentials Inspector & Remover** | Binary JUMBF `jumb`/`c2as`/`c2cs` & PNG `caBX` provenance inspection and clean stripping | [cameraworkflow.com/lab/ai-metadata-remover/c2pa/](https://cameraworkflow.com/lab/ai-metadata-remover/c2pa/) |
+| **ComfyUI / AI Workflow Metadata Stripper** | Clean PNG `tEXt`/`iTXt`/`zTXt` prompt & workflow chunks locally without pixel loss | [cameraworkflow.com/lab/ai-metadata-remover/comfyui/](https://cameraworkflow.com/lab/ai-metadata-remover/comfyui/) |
+| **EXIF, GPS & IFD1 Privacy Inspector** | Inspect camera EXIF, serial numbers, ICC profiles & strip GPS + hidden uncropped IFD1 thumbnails | [cameraworkflow.com/lab/exif/](https://cameraworkflow.com/lab/exif/) |
+| **All 18+ Free Photography Lab Tools** | Nikon `.NP3/.YF4` converter, 8 kHz shutter sound maker, RAW-to-JPG, sensor dust test & NOAA sun planner | [cameraworkflow.com/lab/](https://cameraworkflow.com/lab/) ([简体中文官网](https://lenscript.cn/)) |
+
+### Companion Local-First Studios
+
 - **FocaFrame — Rust/WASM Local EXIF Photo Border Studio (55 styles, auto GPS + IFD1 strip)**: [https://mark.lenscript.cn/en/](https://mark.lenscript.cn/en/)
-- **ToneDeck 2.0 — Browser-Local WebGL2 Film Darkroom & 3D LUT Studio (45 camera Logs, ACES 1.3 + MIT AgX; optional `$4.99` / `$19.99` one-time buyout)**: [https://tonedeck.lenscript.cn/](https://tonedeck.lenscript.cn/)
-- **Global Photography Lab Hub (18+ Zero-Upload Tools)**: [https://cameraworkflow.com/lab/](https://cameraworkflow.com/lab/) ([简体中文官网](https://lenscript.cn/))
+- **ToneDeck 2.0 — Browser-Local WebGL2 Film Darkroom & 3D LUT Studio (45 camera Logs, ACES 1.3 + MIT AgX; optional `$4.99` / `$19.99` one-time buyout, CN `¥9.9 / ¥59.9`)**: [https://tonedeck.lenscript.cn/](https://tonedeck.lenscript.cn/)
 
 ---
 
