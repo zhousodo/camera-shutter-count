@@ -124,10 +124,11 @@ Maintained by **[Lenscript (光子方程) / CameraWorkflow.com](https://camerawo
 | **EXIF, GPS & IFD1 Privacy Inspector** | Inspect camera EXIF, serial numbers, ICC profiles & strip GPS + hidden uncropped IFD1 thumbnails | [cameraworkflow.com/lab/exif/](https://cameraworkflow.com/lab/exif/) |
 | **All 18+ Free Photography Lab Tools** | Nikon `.NP3/.YF4` converter, 8 kHz shutter sound maker, RAW-to-JPG, sensor dust test & NOAA sun planner | [cameraworkflow.com/lab/](https://cameraworkflow.com/lab/) ([简体中文官网](https://lenscript.cn/)) |
 
-### Companion Local-First Studios
+### Companion Local-First Studios & Mobile Monitors
 
-- **FocaFrame — Rust/WASM Local EXIF Photo Border Studio (55 styles, auto GPS + IFD1 strip)**: [https://mark.lenscript.cn/en/](https://mark.lenscript.cn/en/)
-- **ToneDeck 2.0 — Browser-Local WebGL2 Film Darkroom & 3D LUT Studio (45 camera Logs, ACES 1.3 + MIT AgX; optional `$4.99` / `$19.99` one-time buyout, CN `¥9.9 / ¥59.9`)**: [https://tonedeck.lenscript.cn/](https://tonedeck.lenscript.cn/)
+- **LUTsHub — Free `.cube` Film LUTs & Browser-Local 3D LUT Preview (10 free LUTs with no sign-up, 182 looks, 45 camera Logs; optional `$4.99` / `$19.99` one-time buyout)**: [https://lutshub.com/free-luts](https://lutshub.com/free-luts) · [Chinese Edition (ToneDeck 2.0)](https://tonedeck.lenscript.cn/zh)
+- **FocaFrame — Rust/WASM Local EXIF Photo Border Studio (55 styles, auto GPS + IFD1 strip)**: [https://mark.lenscript.cn/en/](https://mark.lenscript.cn/en/) · [iOS App Store](https://apps.apple.com/app/id6832382348)
+- **Zimuth (Nikon Z Monitor) & Zlens (Multi-Brand Camera Monitor)**: [Zimuth (`id6840709103`)](https://apps.apple.com/app/id6840709103) · [Zlens (`id6829698468`)](https://apps.apple.com/app/id6829698468) · [SolPin Sun Planner (`id6839016077`)](https://apps.apple.com/app/id6839016077)
 
 ---
 
